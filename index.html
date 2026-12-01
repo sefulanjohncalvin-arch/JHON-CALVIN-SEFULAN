@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawfect Care | Pet Care Center</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 100 100" aria-label="Paw print logo">
+        <ellipse cx="50" cy="64" rx="25" ry="21"/>
+        <ellipse cx="22" cy="39" rx="10" ry="14" transform="rotate(-25 22 39)"/>
+        <ellipse cx="42" cy="23" rx="10" ry="14" transform="rotate(-10 42 23)"/>
+        <ellipse cx="65" cy="23" rx="10" ry="14" transform="rotate(10 65 23)"/>
+        <ellipse cx="82" cy="41" rx="10" ry="14" transform="rotate(25 82 41)"/>
+      </svg>
+    </div>
+    <div>
+      Pawfect Care
+      <small>LOVE EVERY PAW</small>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <button class="nav-button" onclick="openLogin()">Login</button>
+    <button class="nav-button signup-button" onclick="openSignup()">Sign Up</button>
+    <button class="nav-button" id="logoutButton" onclick="logout()" style="display:none">Logout</button>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-text">
+    <div class="tag">🐾 YOUR PET'S HAPPY PLACE</div>
+    <h1>Care, Comfort & <span>Love</span> for Every Pet.</h1>
+    <p>
+      Welcome to Pawfect Care! We make caring for your furry
+      family members easier with friendly pet services and
+      lots of love.
+    </p>
+    <button class="primary-button"
+      onclick="document.getElementById('services').scrollIntoView()">
+      Discover Our Services →
+    </button>
+  </div>
+
+  <div class="hero-photo">
+    <img
+      src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=85"
+      alt="Beautiful golden retriever dog">
+    <div class="photo-label">♡ Happy pets, happy hearts!</div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="section-label">GET TO KNOW US</div>
+  <h2>Welcome to Our Pet Family</h2>
+  <p class="section-description">
+    Because your pets deserve the same love and care you give them.
+  </p>
+
+  <div class="about-layout">
+    <img
+      src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=85"
+      alt="Happy dog outdoors">
+
+    <div class="about-copy">
+      <h3>We Treat Pets Like Family.</h3>
+      <p>
+        Pawfect Care is a pet care service website created for
+        pet owners who want convenient and caring services
+        for their beloved companions.
+      </p>
+      <br>
+      <p>
+        Our goal is to make every pet feel safe, comfortable,
+        and loved. Every paw matters to us!
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-label">OUR SERVICES</div>
+  <h2>What We Can Do for Your Pet</h2>
+  <p class="section-description">
+    Choose the care your furry friend needs.
+  </p>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=85" alt="Dog grooming">
+      <div class="service-info">
+        <h3>Pet Grooming</h3>
+        <p>Bathing and grooming to keep your pet clean, fresh, and comfortable.</p>
+        <button onclick="chooseService('Pet Grooming')">Book Service</button>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=85" alt="Dog walking">
+      <div class="service-info">
+        <h3>Pet Walking</h3>
+        <p>Fun outdoor walks and activities for your energetic companions.</p>
+        <button onclick="chooseService('Pet Walking')">Book Service</button>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=85" alt="Cute cat">
+      <div class="service-info">
+        <h3>Pet Sitting</h3>
+        <p>Friendly care and company for your pets while you are away.</p>
+        <button onclick="chooseService('Pet Sitting')">Book Service</button>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=85" alt="Happy pet dog">
+      <div class="service-info">
+        <h3>Pet Care</h3>
+        <p>Extra attention and everyday care for your lovely pets.</p>
+        <button onclick="chooseService('Pet Care')">Book Service</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="section-label">MAKE AN APPOINTMENT</div>
+  <h2>Book a Pet Service 🐾</h2>
+  <p class="section-description">
+    Fill in the details to make a demo booking.
+  </p>
+
+  <div class="booking-box">
+    <form id="bookingForm">
+      <input id="ownerName" type="text" placeholder="Your full name" required>
+      <input id="petName" type="text" placeholder="Your pet's name" required>
+
+      <select id="serviceSelect" required>
+        <option value="">Choose a service</option>
+        <option>Pet Grooming</option>
+        <option>Pet Walking</option>
+        <option>Pet Sitting</option>
+        <option>Pet Care</option>
+      </select>
+
+      <input id="bookingDate" type="date" required>
+      <textarea id="notes" rows="3" placeholder="Additional notes (optional)"></textarea>
+
+      <button class="primary-button" type="submit">Submit Booking ♡</button>
+    </form>
+    <p class="message" id="bookingMessage"></p>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="section-label">PET GALLERY</div>
+  <h2>Our Adorable Friends</h2>
+  <p class="section-description">
+    A little collection of our favorite furry faces.
+  </p>
+
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=85" alt="Cute dog">
+    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=85" alt="Cute cat">
+    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=85" alt="Two happy dogs">
+    <img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=600&q=85" alt="Pet portrait">
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">🐾 Pawfect Care</div>
+  <p>Where every paw is treated with love.</p>
+  <p>© 2026 Pawfect Care. All rights reserved.</p>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModals()">×</button>
+    <div class="modal-logo">🐾</div>
+    <h2>Welcome Back!</h2>
+    <p class="modal-subtitle">Log in to your Pawfect Care account.</p>
+
+    <form id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email address" required>
+      <input id="loginPassword" type="password" placeholder="Password" required>
+
+      <label class="password-row">
+        <input type="checkbox" onchange="togglePassword('loginPassword', this)">
+        Show Password
+      </label>
+
+      <button class="modal-submit" type="submit">Login</button>
+    </form>
+    <p class="message" id="loginMessage"></p>
+    <p class="switch-text">
+      Don't have an account?
+      <a href="#" onclick="openSignup();return false;">Sign Up</a>
+    </p>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal" id="signupModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModals()">×</button>
+    <div class="modal-logo">🐶</div>
+    <h2>Create Account</h2>
+    <p class="modal-subtitle">Become part of our pet-loving family!</p>
+
+    <form id="signupForm">
+      <input id="signupName" type="text" placeholder="Full name" required>
+      <input id="signupEmail" type="email" placeholder="Email address" required>
+      <input id="signupPassword" type="password" placeholder="Create password (6 characters minimum)" minlength="6" required>
+
+      <label class="password-row">
+        <input type="checkbox" onchange="togglePassword('signupPassword', this)">
+        Show Password
+      </label>
+
+      <button class="modal-submit" type="submit">Sign Up</button>
+    </form>
+    <p class="message" id="signupMessage"></p>
+    <p class="switch-text">
+      Already have an account?
+      <a href="#" onclick="openLogin();return false;">Login</a>
+    </p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
